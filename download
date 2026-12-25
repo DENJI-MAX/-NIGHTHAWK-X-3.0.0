@@ -1,7 +1,0 @@
-__pycache__/
-*.py[cod]
-.venv/
-venv/
-data/*.sqlite3
-data/reports/*
-.pytest_cache/
