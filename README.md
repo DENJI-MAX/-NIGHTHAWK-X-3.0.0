@@ -79,15 +79,15 @@ The report is written for **defenders**: it describes the attacker's technique s
 
 ## 04 / Dashboard
 
-![Dashboard](screenshots/dashboard.png)
+![Dashboard](dashboard.png)
 
 The redesigned dashboard is minimal and quiet: a five-item sidebar (Scan, Findings, Recon, History, About), a single assessment card, and results that render inline.
 
-![Scan results with attack-path analysis](screenshots/attack-analysis.png)
+![Scan results with attack-path analysis](attack-analysis.png)
 
 Findings expand in place to show the full attack scenario, observed evidence, remediation, and CWE/OWASP references — no page reloads.
 
-![Standalone HTML report](screenshots/html-report.png)
+![Standalone HTML report](html-report.png)
 
 Reports are self-contained HTML (also JSON / Markdown) — printable, archivable, and safe to email to a client.
 
@@ -95,43 +95,53 @@ Reports are self-contained HTML (also JSON / Markdown) — printable, archivable
 
 Four languages ship in the dashboard: English (`en`), Persian (`fa`, full RTL), Russian (`ru`), Chinese (`zh`).
 
-![Persian RTL dashboard](screenshots/persian-rtl.png)
+![Persian RTL dashboard](persian-rtl.png)
 
 ## 05 / Architecture
 
 ```text
 NIGHTHAWK-X/
 │
-├── app.py                    Flask dashboard + REST API
-├── cli.py                    command-line workflow
-├── config.py                 tunables (timeouts, budgets, limits)
+├── README.md
+├── LICENSE
+├── requirements.txt
+├── pyproject.toml
 │
-├── scanner/
-│   ├── engine.py             orchestrator, scoring, risk grade
-│   ├── scope.py              public-target validation
-│   ├── http_client.py        strict low-impact HTTP layer
-│   ├── minidns.py            raw-socket DNS (TXT/MX/CAA)
-│   ├── storage.py            SQLite history + JSON files
-│   ├── report.py             HTML / Markdown renderers
-│   └── checks/
-│       ├── transport.py      TLS / certificate / HSTS
-│       ├── headers.py        security headers + CSP + CORS
-│       ├── cookies.py        per-cookie flags
-│       ├── fingerprint.py    technology detection
-│       ├── html_audit.py    forms, mixed content, SRI, comments
-│       ├── wellknown.py      robots.txt / security.txt
-│       ├── dns_records.py    SPF / DMARC / CAA / MX
-│       ├── disclosure.py     sensitive-path probes
-│       └── crawler.py        same-host limited crawl
+├── app.py                 Flask dashboard entry point
+├── cli.py                 command-line entry point
+├── engine.py              assessment engine
+├── scope.py               target-scope validation
+├── http_client.py         low-impact HTTP client
+├── minidns.py             DNS resolver
+├── transport.py           TLS / transport checks
+├── headers.py             security headers, CSP and CORS
+├── cookies.py             cookie attribute checks
+├── fingerprint.py         technology fingerprinting
+├── html_audit.py          HTML and form audit
+├── wellknown.py            well-known file checks
+├── dns_records.py          DNS email-security checks
+├── disclosure.py           sensitive-path checks
+├── crawler.py              limited same-host crawler
+├── finding.py              finding model
+├── report.py               report rendering
+├── storage.py              report storage
+├── config.py               application settings
 │
-├── templates/index.html      dashboard
-├── static/app.js             i18n × 4 languages, rendering
-├── static/style.css          dark minimal theme
+├── index.html              dashboard HTML
+├── app.js                  dashboard JavaScript
+├── style.css               dashboard styles
 │
-├── data/reports/             JSON report storage
-├── docs/                     architecture, safety, modules, checks
-├── tests/test_scope.py       scope-validation unit tests
-└── screenshots/             images used by this README
+├── installation.md
+├── architecture.md
+├── modules.md
+├── checks.md
+├── safety.md
+│
+├── dashboard.png
+├── scan-results.png
+├── attack-analysis.png
+├── html-report.png
+└── persian-rtl.png
 ```
 
 ### Execution flow
@@ -151,6 +161,8 @@ NIGHTHAWK-X/
          |
   SQLITE + JSON / HTML / MD EXPORTS
 ```
+
+> **Repository layout note:** The files currently visible in this repository are stored at the root level. However, the current `app.py` and `cli.py` imports refer to a `scanner/` package, while the dashboard entry point expects `templates/index.html` and `static/app.js` / `static/style.css`. Those directories are not present in the current root listing. The README paths and architecture below describe the files that are actually present; the application layout must be reconciled before the launch commands can be expected to work.
 
 ## 06 / Installation
 
@@ -196,7 +208,7 @@ python -m pip install -r requirements.txt
 python app.py
 ```
 
-Open <http://127.0.0.1:5000>, pick a profile, confirm authorization, and assess.
+When the repository package and dashboard asset paths have been reconciled as noted above, open <http://127.0.0.1:5000>, pick a profile, confirm authorization, and assess.
 
 ## 07 / Command-line interface
 
@@ -253,7 +265,7 @@ Safety restrictions implemented in this release:
 
 An assessment result is not a guarantee that a website is secure. Findings require interpretation and validation by a human professional.
 
-Read [Safety Guidelines](docs/safety.md) before using the platform.
+Read [Safety Guidelines](safety.md) before using the platform.
 
 ## 10 / Testing
 
@@ -276,11 +288,11 @@ The suite covers target scope validation (private-IP rejection, scheme/port/quer
 
 | Document | Description |
 |---|---|
-| [Installation](docs/installation.md) | Setup details |
-| [Architecture](docs/architecture.md) | Engine and module design |
-| [Modules](docs/modules.md) | Implemented modules |
-| [Checks reference](docs/checks.md) | Full catalog of checks, severities, references |
-| [Safety](docs/safety.md) | Safety restrictions and responsible use |
+| [Installation](installation.md) | Setup details |
+| [Architecture](architecture.md) | Engine and module design |
+| [Modules](modules.md) | Implemented modules |
+| [Checks reference](checks.md) | Full catalog of checks, severities, references |
+| [Safety](safety.md) | Safety restrictions and responsible use |
 
 ## 13 / License
 
