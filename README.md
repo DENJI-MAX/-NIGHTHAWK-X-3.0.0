@@ -2,255 +2,377 @@
 
 # NIGHTHAWK-X
 
-### Enterprise Web Security Assessment Platform
+### WEB SECURITY ASSESSMENT PLATFORM
 
-**A modular, multilingual Python-powered security assessment toolkit with a web dashboard and command-line interface.**
+**A lightweight, multilingual security assessment environment built for visibility, analysis, and responsible security testing.**
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux-0078D6?style=for-the-badge)](https://github.com/DENJI-MAX/NIGHTHAWK-X-3.0.0)
-[![Version](https://img.shields.io/badge/Version-3.0.0-orange?style=for-the-badge)](https://github.com/DENJI-MAX/NIGHTHAWK-X-3.0.0)
-[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![Flask](https://img.shields.io/badge/Flask-3.x-black?style=flat-square&logo=flask)](https://flask.palletsprojects.com/)
+[![Version](https://img.shields.io/badge/Version-3.0.0-C47A43?style=flat-square)](https://github.com/DENJI-MAX/NIGHTHAWK-X-3.0.0)
+[![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
 
-**Inspect. Understand. Improve.**
+**OBSERVE · ASSESS · UNDERSTAND**
 
 </div>
 
 ---
 
-## Overview
+## 01 / Overview
 
-NIGHTHAWK-X 3.0.0 is a Python-based web security assessment project designed for authorized security reviews, defensive analysis, and security configuration auditing.
+NIGHTHAWK-X is a Python-powered web security assessment platform designed to provide structured visibility into publicly accessible web infrastructure.
 
-The 3.0 architecture introduces a modular direction for the project, combining a web-based dashboard, command-line workflows, local storage, and controlled assessment capabilities.
+Version 3.0.0 introduces a redesigned dashboard, a shared assessment engine, command-line execution, multilingual support, and locally stored assessment reports.
 
-The project focuses on:
+The platform focuses on identifying observable security configuration issues without relying on exploit payloads or destructive testing.
 
-- Security configuration assessment.
-- Web infrastructure visibility.
-- Asset inventory.
-- Evidence-based security findings.
-- Scope-aware assessment workflows.
-- Multilingual user experience.
+### Core Principles
 
-NIGHTHAWK-X is designed for educational, defensive, and authorized security assessment environments.
+- **Visibility:** Understand observable web security configurations.
+- **Assessment:** Identify potential security weaknesses.
+- **Evidence:** Preserve structured assessment results.
+- **Control:** Require explicit authorization before assessment.
+- **Simplicity:** Provide both graphical and command-line workflows.
 
-## What's New in 3.0.0
+## 02 / Platform Features
 
-- Redesigned enterprise-style security dashboard.
-- Dark charcoal interface with subtle orange accents.
-- Improved project organization.
-- Multilingual interface.
-- Persian RTL layout support.
-- Local SQLite data storage.
-- Assessment history.
-- JSON reporting.
-- Scope-conscious assessment architecture.
-- Dashboard and CLI workflows.
+| Component | Description |
+|---|---|
+| Web Dashboard | Local security assessment interface |
+| Assessment Engine | Shared Python assessment engine |
+| CLI | Command-line assessment workflow |
+| SQLite Storage | Persistent local assessment history |
+| JSON Reports | Structured report generation |
+| Language System | Four interface languages |
+| Scope Validation | Public destination validation |
 
-## Interface
+### Web Assessment
 
-The dashboard follows an enterprise Security Operations Platform design.
+Current assessment capabilities include:
 
-Design characteristics:
+- HTTP response inspection.
+- TLS certificate validation.
+- Security header analysis.
+- Cookie security attribute observations.
+- HTTP and HTTPS configuration review.
+- Mixed-content reference detection.
+- HTML structure inspection.
+- Same-host link discovery.
+- Form metadata inspection without submitting forms.
+- `robots.txt` and `security.txt` availability checks.
+- Basic technology banner observations.
 
-- Fixed and collapsible sidebar.
-- Dark charcoal background.
-- Orange primary accents.
-- Structured information panels.
-- Security finding summaries.
-- Assessment statistics.
-- Responsive layout direction.
+### Assessment Profiles
 
-## Language Support
+**Passive Profile**
 
-| Language | Interface | Direction |
-|---|---|---|
-| English | Supported | LTR |
-| Persian | Supported | RTL |
-| Russian | Supported | LTR |
-| Chinese | Supported | LTR |
+Performs low-impact HTTP and TLS observations using the implemented assessment checks.
 
-Unicode-compatible text rendering and appropriate font fallbacks are used to improve multilingual readability.
+**Safe Active Profile**
 
-## Assessment Capabilities
+Includes passive checks and one additional HTTP OPTIONS request.
 
-The current project focuses on defensive and low-impact security checks.
+Neither profile performs exploitation or destructive testing.
 
-### Web Security
+### Findings & Reports
 
-- HTTP response analysis.
-- Security header inspection.
-- TLS certificate information.
-- Cookie security attributes.
-- Basic web configuration observations.
-- Public resource observations.
+Assessment results include:
 
-### Findings Management
-
-Findings are designed to contain:
-
-- Finding title.
-- Severity.
-- Confidence.
-- Description.
-- Supporting evidence.
-- Remediation guidance.
+- Target information.
 - Assessment timestamp.
+- Risk classification.
+- Risk score.
+- Severity distribution.
+- Individual check results.
+- Findings and confidence levels.
+- Supporting evidence.
+- Remediation recommendations.
+- Assessment duration.
 
-Potential findings must not be interpreted as confirmed vulnerabilities without appropriate validation.
+Reports are stored locally and can be exported in JSON format.
 
-### Data Management
+## 03 / Dashboard
 
-- Local SQLite storage.
-- Assessment history.
-- JSON report generation.
-- Persistent assessment records.
+NIGHTHAWK-X features a dark, structured dashboard designed around a security operations interface.
 
-## Architecture
+**Interface characteristics:**
 
-NIGHTHAWK-X is being developed around a modular architecture.
+- Dark charcoal visual theme.
+- Subtle orange accent color.
+- Sidebar navigation.
+- Assessment overview.
+- Activity history.
+- Findings presentation.
+- Language selector.
+- Responsive interface layout.
+- Persian RTL support.
 
-Core architectural goals include:
+## 04 / Language Support
 
-- Independent assessment modules.
-- Centralized scope validation.
-- Reusable HTTP components.
-- Structured findings.
-- Local data persistence.
-- Controlled plugin integration.
-- Separated dashboard and assessment logic.
+The dashboard currently supports four languages.
 
-## Installation
+| Language | Code | Direction |
+|---|---|---|
+| English | `en` | LTR |
+| Persian | `fa` | RTL |
+| Russian | `ru` | LTR |
+| Chinese | `zh` | LTR |
+
+Language selection is available directly from the dashboard.
+
+## 05 / Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python 3.11+ | Core application |
+| Flask | Web dashboard and API |
+| Requests | HTTP communication |
+| BeautifulSoup4 | HTML inspection |
+| SQLite | Local data storage |
+| JavaScript | Dashboard interactions |
+| HTML5 / CSS3 | User interface |
+
+## 06 / Architecture
+
+The application uses a shared assessment engine for both the dashboard and CLI.
+
+```text
+NIGHTHAWK-X/
+│
+├── app.py
+├── cli.py
+├── config.py
+├── requirements.txt
+├── pyproject.toml
+│
+├── scanner/
+│   ├── engine.py
+│   ├── checks.py
+│   ├── scope.py
+│   └── storage.py
+│
+├── templates/
+│   └── index.html
+│
+├── static/
+│   ├── app.js
+│   └── style.css
+│
+├── data/
+│   └── reports/
+│
+├── docs/
+│   ├── architecture.md
+│   ├── installation.md
+│   ├── modules.md
+│   ├── plugins.md
+│   └── safety.md
+│
+└── tests/
+    └── test_scope.py
+```
+
+### Execution Flow
+
+```text
+       USER
+        |
+        v
+  DASHBOARD / CLI
+        |
+        v
+  SCOPE VALIDATION
+        |
+        v
+  ASSESSMENT ENGINE
+        |
+        v
+  SECURITY CHECKS
+        |
+        v
+  FINDINGS & REPORTS
+        |
+        v
+  SQLITE STORAGE
+        |
+        v
+    JSON EXPORT
+```
+
+## 07 / Installation
 
 ### Requirements
 
-- Python 3.10 or newer.
-- Windows 10/11 or Linux.
-- pip.
-- Internet connection for dependency installation.
+- Python 3.11 or newer
+- pip
+- Windows 10/11 or Linux
+- Internet connection for dependency installation
 
-### 1. Clone the Repository
+### Step 1. Clone the Repository
 
 ```bash
 git clone https://github.com/DENJI-MAX/NIGHTHAWK-X-3.0.0.git
+```
+
+```bash
 cd NIGHTHAWK-X-3.0.0
 ```
 
-### 2. Create a Virtual Environment
+### Step 2. Create a Virtual Environment
 
-**Windows:**
+**Windows (PowerShell):**
 
 ```powershell
-py -m venv .venv
-.venv\Scripts\activate
+py -3.11 -m venv .venv
+```
+
+```powershell
+.venv\Scripts\Activate.ps1
 ```
 
 **Linux:**
 
 ```bash
 python3 -m venv .venv
+```
+
+```bash
 source .venv/bin/activate
 ```
 
-### 3. Install Dependencies
+### Step 3. Install Dependencies
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-### 4. Start the Application
-
-If `main.py` is present in the project root:
+### Step 4. Launch NIGHTHAWK-X
 
 ```bash
-python main.py
+python app.py
 ```
 
-Use the application's displayed startup information to access its local dashboard.
+### Step 5. Open the Dashboard
 
-## Command-Line Interface
+Open your browser and navigate to:
 
-The project includes a CLI workflow for command-line interaction.
+```text
+http://127.0.0.1:5000
+```
 
-Available commands and options depend on the implemented application entry point.
+The dashboard runs locally by default.
 
-For usage information, consult the CLI help provided by the installed version.
+## 08 / Command-Line Interface
 
-## Safety and Responsible Use
+NIGHTHAWK-X also provides a standalone command-line workflow.
 
-NIGHTHAWK-X is intended exclusively for:
+**Display available options:**
 
-- Authorized security assessments.
-- Defensive security research.
-- Educational laboratories.
-- Systems owned or administered by the user.
-- Explicitly authorized testing environments.
+```bash
+python cli.py --help
+```
 
-The project prioritizes low-impact assessment.
+**Run a passive assessment:**
 
-It is not intended for:
+```bash
+python cli.py https://example.com --confirm-authorized
+```
 
-- Unauthorized access.
-- Credential theft.
-- Brute-force attacks.
-- Destructive testing.
-- Exploitation of third-party systems.
-- Data modification or deletion.
-- Evasion of security controls.
+**Run a Safe Active assessment:**
 
-All assessment activity must remain within explicitly authorized scope.
+```bash
+python cli.py https://example.com --profile safe-active --confirm-authorized
+```
 
-## Development Roadmap
+**Export the result as JSON:**
 
-The following items represent future development goals and should not be interpreted as completed features.
+```bash
+python cli.py https://example.com --confirm-authorized --json report.json
+```
 
-- [ ] Advanced passive reconnaissance.
-- [ ] Expanded asset inventory.
+Replace the example target with a website you own or have explicit permission to assess.
+
+## 09 / Data & Storage
+
+NIGHTHAWK-X uses a local SQLite database to maintain assessment history.
+
+**Storage location:**
+
+```text
+data/nighthawk.sqlite3
+```
+
+Assessment records are stored locally and can be retrieved through the dashboard.
+
+JSON reports are available for external analysis and record keeping.
+
+## 10 / Security & Responsible Use
+
+NIGHTHAWK-X is developed for authorized security assessment and defensive research.
+
+The current implementation includes several safety restrictions:
+
+- Explicit authorization confirmation.
+- Public IP destination validation.
+- Rejection of private and reserved IP destinations.
+- No automatic redirect following.
+- No HTML form submission.
+- No credential or session-cookie collection.
+- No brute-force operations.
+- No exploit payload execution.
+- No destructive or state-changing checks.
+
+**Important:** The current DNS validation and subsequent HTTP connection are not pinned to the same resolved address. DNS rebinding remains a known limitation.
+
+An assessment result is not a guarantee that a website is secure. Findings require appropriate interpretation and validation.
+
+Read [Security Guidelines](docs/safety.md) before using the platform.
+
+## 11 / Development Roadmap
+
+The following capabilities are planned for future releases and are not represented as completed functionality.
+
+- [ ] Advanced asset inventory.
 - [ ] API security assessment.
-- [ ] OWASP assessment coverage.
-- [ ] Advanced plugin management.
-- [ ] YAML assessment templates.
-- [ ] Advanced scan scheduling.
-- [ ] SARIF and PDF reporting.
-- [ ] Evidence management.
-- [ ] Advanced scan comparison.
-- [ ] Expanded automated testing.
-- [ ] Additional security intelligence integrations.
+- [ ] GraphQL and OpenAPI assessment.
+- [ ] Declarative plugin framework.
+- [ ] Centralized persistent scope management.
+- [ ] CVE/CWE intelligence integration.
+- [ ] Assessment scheduling.
+- [ ] Task queues and scan resumption.
+- [ ] SARIF report export.
+- [ ] PDF and HTML reports.
+- [ ] Advanced evidence management.
+- [ ] Expanded automated test coverage.
 
-## Testing
+## 12 / Testing
 
-Testing and validation are ongoing development priorities.
+The project includes an initial automated test suite for target scope validation.
 
-The project aims to include:
+Run the available tests:
 
-- Unit tests.
-- Scope validation tests.
-- Storage tests.
-- Dashboard integration tests.
-- Assessment engine tests.
-- Report generation tests.
+```bash
+python -m unittest discover -s tests -v
+```
 
-Only tests actually executed should be reported as passing.
+Test results should be verified against the actual execution environment.
 
-## Project Status
+## 13 / Documentation
 
-**Version:** 3.0.0
+Additional technical documentation is available in the `docs/` directory.
 
-**Development stage:** Initial development release.
+| Document | Description |
+|---|---|
+| [Installation](docs/installation.md) | Installation information |
+| [Architecture](docs/architecture.md) | Application architecture |
+| [Modules](docs/modules.md) | Implemented and planned modules |
+| [Plugins](docs/plugins.md) | Future plugin design |
+| [Safety](docs/safety.md) | Security restrictions |
 
-NIGHTHAWK-X 3.0.0 is an evolving project. Some capabilities described in the roadmap are planned for future releases.
+## 14 / License
 
-## License
+NIGHTHAWK-X is distributed under the MIT License.
 
-This project is distributed under the MIT License, subject to the included LICENSE file.
-
-## Disclaimer
-
-NIGHTHAWK-X is provided for educational, defensive, and authorized security assessment purposes.
-
-Users are responsible for obtaining appropriate authorization before assessing any system.
-
-The author is not responsible for unauthorized use, service disruption, or damage resulting from misuse.
+See the [LICENSE](LICENSE) file for details.
 
 ---
 
@@ -258,8 +380,10 @@ The author is not responsible for unauthorized use, service disruption, or damag
 
 ### NIGHTHAWK-X 3.0.0
 
-**Built for visibility. Designed for responsible assessment.**
+**Engineered for visibility. Built for responsible assessment.**
 
-[GitHub Repository](https://github.com/DENJI-MAX/NIGHTHAWK-X-3.0.0)
+[Repository](https://github.com/DENJI-MAX/NIGHTHAWK-X-3.0.0) · [Documentation](docs/)
+
+<sub>© NIGHTHAWK-X · Open Source Security Assessment Project</sub>
 
 </div>
