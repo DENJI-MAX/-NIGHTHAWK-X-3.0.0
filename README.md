@@ -4,6 +4,8 @@
 
 # NIGHTHAWK-X
 
+![Subsection](https://img.shields.io/badge/◆-MODULAR%20WEB%20SECURITY%20ASSESSMENT%20PLATFORM-C46A2C?style=flat-square&labelColor=1B2430)
+
 ### Modular Web Security Assessment Platform
 
 **OBSERVE · ANALYZE · EXPLAIN · REMEDIATE**
@@ -19,11 +21,15 @@ A lightweight, multilingual, detection-only security assessment engine. Every fi
 
 ---
 
+![Section 1](https://img.shields.io/badge/SECTION%2001%20%E2%80%A2%20%E2%9C%A6%20EXPLORE%20THIS%20PROJECT-FF8A3D?style=for-the-badge&labelColor=111827)
+
 ## ✦ Explore this project
 
 [Overview](#01--overview) · [Assessment coverage](#02--what-the-assessment-covers) · [Dashboard](#04--dashboard) · [Architecture](#05--architecture) · [Installation](#06--installation) · [CLI](#07--command-line-interface) · [Safety](#09--security--responsible-use) · [Documentation](#12--documentation)
 
 ---
+
+![Section 2](https://img.shields.io/badge/SECTION%2002%20%E2%80%A2%2001%20%2F%20OVERVIEW-FF8A3D?style=for-the-badge&labelColor=111827)
 
 ## 01 / Overview
 
@@ -41,6 +47,8 @@ Version 3.1.0 is a major capability expansion of the 3.0 engine, rebuilt with a 
 
 > The platform focuses on identifying observable security configuration issues. It deliberately does **not** perform exploitation, payload injection, form submission, brute force, or destructive testing.
 
+![Section 3](https://img.shields.io/badge/SECTION%2003%20%E2%80%A2%2002%20%2F%20WHAT%20THE%20ASSESSMENT%20COVERS-FF8A3D?style=for-the-badge&labelColor=111827)
+
 ## 02 / What the assessment covers
 
 | Module | Checks (selection) | Findings reference |
@@ -57,11 +65,15 @@ Version 3.1.0 is a major capability expansion of the 3.0 engine, rebuilt with a 
 | Sensitive paths *(safe-active)* | `.git`, `.env`, backup archives, SQL dumps, `.htpasswd`, phpinfo, actuator, `WEB-INF/web.xml`, swagger/openapi, and 20+ more — **detection only, content-signature verified** | CWE-541, OWASP A05/A06 |
 | Crawler *(safe-active)* | same-host limited crawl (≤ 8 pages), 5xx leaks, mixed content and internal IPs on internal pages | CWE-209/200 |
 
+![Subsection](https://img.shields.io/badge/◆-ASSESSMENT%20PROFILES-C46A2C?style=flat-square&labelColor=1B2430)
+
 ### Assessment profiles
 
 **Passive** — one page fetch, TLS handshake, DNS lookups, robots/security.txt: roughly 4 requests total.
 
 **Safe Active** — adds the same-host crawl, the 33 sensitive-path probes, and one CORS origin observation: read-only GET/OPTIONS traffic only.
+
+![Section 4](https://img.shields.io/badge/SECTION%2004%20%E2%80%A2%2003%20%2F%20ATTACK-PATH%20ANALYSIS%20(THE%20POINT%20OF%20THE%20REPORT)-FF8A3D?style=for-the-badge&labelColor=111827)
 
 ## 03 / Attack-path analysis (the point of the report)
 
@@ -85,6 +97,8 @@ Every finding carries five components:
 
 The report is written for **defenders**: it describes the attacker's technique so owners understand *why* the finding matters, then gives the concrete fix.
 
+![Section 5](https://img.shields.io/badge/SECTION%2005%20%E2%80%A2%2004%20%2F%20DASHBOARD-FF8A3D?style=for-the-badge&labelColor=111827)
+
 ## 04 / Dashboard
 
 ![Dashboard](dashboard.png)
@@ -99,11 +113,15 @@ Findings expand in place to show the full attack scenario, observed evidence, re
 
 Reports are self-contained HTML (also JSON / Markdown) — printable, archivable, and safe to email to a client.
 
+![Subsection](https://img.shields.io/badge/◆-LANGUAGE%20SUPPORT-C46A2C?style=flat-square&labelColor=1B2430)
+
 ### Language support
 
 Four languages ship in the dashboard: English (`en`), Persian (`fa`, full RTL), Russian (`ru`), Chinese (`zh`).
 
 ![Persian RTL dashboard](persian-rtl.png)
+
+![Section 6](https://img.shields.io/badge/SECTION%2006%20%E2%80%A2%2005%20%2F%20ARCHITECTURE-FF8A3D?style=for-the-badge&labelColor=111827)
 
 ## 05 / Architecture
 
@@ -152,6 +170,8 @@ NIGHTHAWK-X/
 └── persian-rtl.png
 ```
 
+![Subsection](https://img.shields.io/badge/◆-EXECUTION%20FLOW-C46A2C?style=flat-square&labelColor=1B2430)
+
 ### Execution flow
 
 ```text
@@ -172,7 +192,11 @@ NIGHTHAWK-X/
 
 > **Repository layout note:** The files currently visible in this repository are stored at the root level. However, the current `app.py` and `cli.py` imports refer to a `scanner/` package, while the dashboard entry point expects `templates/index.html` and `static/app.js` / `static/style.css`. Those directories are not present in the current root listing. The README paths and architecture below describe the files that are actually present; the application layout must be reconciled before the launch commands can be expected to work.
 
+![Section 7](https://img.shields.io/badge/SECTION%2007%20%E2%80%A2%2006%20%2F%20INSTALLATION-FF8A3D?style=for-the-badge&labelColor=111827)
+
 ## 06 / Installation
+
+![Subsection](https://img.shields.io/badge/◆-REQUIREMENTS-C46A2C?style=flat-square&labelColor=1B2430)
 
 ### Requirements
 
@@ -181,12 +205,16 @@ NIGHTHAWK-X/
 - Windows 10/11 or Linux
 - Internet connection for dependency installation
 
+![Subsection](https://img.shields.io/badge/◆-STEP%201.%20CLONE%20THE%20REPOSITORY-C46A2C?style=flat-square&labelColor=1B2430)
+
 ### Step 1. Clone the repository
 
 ```bash
 git clone https://github.com/DENJI-MAX/-NIGHTHAWK-X-3.0.0.git
 cd NIGHTHAWK-X-3.0.0
 ```
+
+![Subsection](https://img.shields.io/badge/◆-STEP%202.%20CREATE%20A%20VIRTUAL%20ENVIRONMENT-C46A2C?style=flat-square&labelColor=1B2430)
 
 ### Step 2. Create a virtual environment
 
@@ -204,11 +232,15 @@ python3 -m venv .venv
 source .venv/bin/activate
 ```
 
+![Subsection](https://img.shields.io/badge/◆-STEP%203.%20INSTALL%20DEPENDENCIES-C46A2C?style=flat-square&labelColor=1B2430)
+
 ### Step 3. Install dependencies
 
 ```bash
 python -m pip install -r requirements.txt
 ```
+
+![Subsection](https://img.shields.io/badge/◆-STEP%204.%20LAUNCH%20THE%20DASHBOARD-C46A2C?style=flat-square&labelColor=1B2430)
 
 ### Step 4. Launch the dashboard
 
@@ -217,6 +249,8 @@ python app.py
 ```
 
 When the repository package and dashboard asset paths have been reconciled as noted above, open <http://127.0.0.1:5000>, pick a profile, confirm authorization, and assess.
+
+![Section 8](https://img.shields.io/badge/SECTION%2008%20%E2%80%A2%2007%20%2F%20COMMAND-LINE%20INTERFACE-FF8A3D?style=for-the-badge&labelColor=111827)
 
 ## 07 / Command-line interface
 
@@ -246,6 +280,8 @@ Checks executed: 28 | requests issued: 38
 
 Replace the example target with a website you own or have explicit permission to assess.
 
+![Section 9](https://img.shields.io/badge/SECTION%2009%20%E2%80%A2%2008%20%2F%20DATA%20%26%20STORAGE-FF8A3D?style=for-the-badge&labelColor=111827)
+
 ## 08 / Data & storage
 
 - Assessment history: `data/nighthawk.sqlite3` (SQLite)
@@ -253,6 +289,8 @@ Replace the example target with a website you own or have explicit permission to
 - Exports: dashboard download buttons or CLI flags — HTML / JSON / Markdown
 
 All data stays on your machine.
+
+![Section 10](https://img.shields.io/badge/SECTION%2010%20%E2%80%A2%2009%20%2F%20SECURITY%20%26%20RESPONSIBLE%20USE-FF8A3D?style=for-the-badge&labelColor=111827)
 
 ## 09 / Security & responsible use
 
@@ -275,6 +313,8 @@ An assessment result is not a guarantee that a website is secure. Findings requi
 
 Read [Safety Guidelines](safety.md) before using the platform.
 
+![Section 11](https://img.shields.io/badge/SECTION%2011%20%E2%80%A2%2010%20%2F%20TESTING-FF8A3D?style=for-the-badge&labelColor=111827)
+
 ## 10 / Testing
 
 ```bash
@@ -282,6 +322,8 @@ python -m unittest discover -s tests -v
 ```
 
 The suite covers target scope validation (private-IP rejection, scheme/port/query restrictions, public resolution acceptance).
+
+![Section 12](https://img.shields.io/badge/SECTION%2012%20%E2%80%A2%2011%20%2F%20ROADMAP-FF8A3D?style=for-the-badge&labelColor=111827)
 
 ## 11 / Roadmap
 
@@ -291,6 +333,8 @@ The suite covers target scope validation (private-IP rejection, scheme/port/quer
 - [ ] Assessment scheduling and diffing between scans
 - [ ] SARIF export
 - [ ] Plugin framework for community checks
+
+![Section 13](https://img.shields.io/badge/SECTION%2013%20%E2%80%A2%2012%20%2F%20DOCUMENTATION-FF8A3D?style=for-the-badge&labelColor=111827)
 
 ## 12 / Documentation
 
@@ -302,6 +346,8 @@ The suite covers target scope validation (private-IP rejection, scheme/port/quer
 | [Checks reference](checks.md) | Full catalog of checks, severities, references |
 | [Safety](safety.md) | Safety restrictions and responsible use |
 
+![Section 14](https://img.shields.io/badge/SECTION%2014%20%E2%80%A2%2013%20%2F%20LICENSE-FF8A3D?style=for-the-badge&labelColor=111827)
+
 ## 13 / License
 
 NIGHTHAWK-X is distributed under the MIT License. See the [LICENSE](LICENSE) file for details.
@@ -309,6 +355,8 @@ NIGHTHAWK-X is distributed under the MIT License. See the [LICENSE](LICENSE) fil
 ---
 
 <div align="center">
+
+![Subsection](https://img.shields.io/badge/◆-NIGHTHAWK-X%203.1.0-C46A2C?style=flat-square&labelColor=1B2430)
 
 ### NIGHTHAWK-X 3.1.0
 
