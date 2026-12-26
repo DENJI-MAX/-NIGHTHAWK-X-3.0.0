@@ -21,6 +21,22 @@ A lightweight, multilingual, detection-only security assessment engine. Every fi
 
 </div>
 
+<div align="center">
+
+<table>
+<tr>
+<td align="center"><strong>01 / MODULAR ENGINE</strong><br><sub>Structured assessment modules</sub></td>
+<td align="center"><strong>02 / EVIDENCE</strong><br><sub>Context-rich findings</sub></td>
+<td align="center"><strong>03 / REPORTS</strong><br><sub>HTML · JSON · Markdown</sub></td>
+</tr>
+</table>
+
+<img src="dashboard.png" width="94%" alt="NIGHTHAWK-X 3.0 dashboard preview">
+
+<sub>VERSION 3.1 · DARK INTERFACE · ORANGE ACCENTS</sub>
+
+</div>
+
 ---
 
 ![Section 1](https://img.shields.io/badge/SECTION%2001%20%E2%80%A2%20%E2%9C%A6%20EXPLORE%20THIS%20PROJECT-FF8A3D?style=for-the-badge&labelColor=111827)
