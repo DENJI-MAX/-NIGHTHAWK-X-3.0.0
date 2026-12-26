@@ -1,19 +1,27 @@
-<div align="center">\n\n<img src="https://capsule-render.vercel.app/api?type=venom&height=240&color=0%3A090909%2C50%3A20150d%2C100%3Ac76b2b&text=NIGHTHAWK%20X%203.0&fontColor=ffffff&fontSize=54&fontAlignY=43&desc=MODULAR%20SECURITY%20INTELLIGENCE&descAlignY=65&descSize=17&animation=fadeIn&font=Orbitron" width="100%" alt="NIGHTHAWK X 3.0 animated banner" />\n\n</div>\n\n<div align="center">
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=venom&height=250&color=0%3A0B0812%2C52%3A302047%2C100%3AFF8A3D&text=NIGHTHAWK%20X%203.0&fontColor=ffffff&fontSize=56&fontAlignY=42&desc=MODULAR%20SECURITY%20INTELLIGENCE&descAlignY=65&descSize=16&animation=fadeIn&font=Orbitron" width="100%" alt="Animated NIGHTHAWK X 3.0 banner" />
 
 # NIGHTHAWK-X
 
-### WEB SECURITY ASSESSMENT PLATFORM
-
-**A lightweight, multilingual, detection-only security assessment engine — every finding pairs the attacker's path with the fix.**
-
-[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
-[![Flask](https://img.shields.io/badge/Flask-3.x-black?style=flat-square&logo=flask)](https://flask.palletsprojects.com/)
-[![Version](https://img.shields.io/badge/Version-3.1.0-C47A43?style=flat-square)](https://github.com/DENJI-MAX/-NIGHTHAWK-X-3.0.0)
-[![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
+### Modular Web Security Assessment Platform
 
 **OBSERVE · ANALYZE · EXPLAIN · REMEDIATE**
 
+A lightweight, multilingual, detection-only security assessment engine. Every finding connects observed evidence, impact context, and defensive remediation.
+
+[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Flask](https://img.shields.io/badge/Flask-3.x-202020?style=for-the-badge&logo=flask)](https://flask.palletsprojects.com/)
+[![Version](https://img.shields.io/badge/Version-3.1.0-C47A43?style=for-the-badge)](https://github.com/DENJI-MAX/-NIGHTHAWK-X-3.0.0)
+[![License](https://img.shields.io/badge/License-MIT-2ea44f?style=for-the-badge)](LICENSE)
+
 </div>
+
+---
+
+## ✦ Explore this project
+
+[Overview](#01--overview) · [Assessment coverage](#02--what-the-assessment-covers) · [Dashboard](#04--dashboard) · [Architecture](#05--architecture) · [Installation](#06--installation) · [CLI](#07--command-line-interface) · [Safety](#09--security--responsible-use) · [Documentation](#12--documentation)
 
 ---
 
